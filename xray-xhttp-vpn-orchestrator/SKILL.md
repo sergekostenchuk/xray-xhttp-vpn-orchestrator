@@ -26,6 +26,7 @@ Use this skill when a user asks to create, audit, diagnose, generate, or monitor
 Workers are internal modules, not separately installed Codex skills. Before routing to a worker, read the matching `WORKER.md` and use `group/references/` as the shared reference root.
 
 - `xray-xhttp-context-auditor` -> `group/workers/xray-xhttp-context-auditor/WORKER.md`
+- `dns-endpoint-selector` -> `group/workers/dns-endpoint-selector/WORKER.md`
 - `dns-delegation-advisor` -> `group/workers/dns-delegation-advisor/WORKER.md`
 - `dns-api-provisioner` -> `group/workers/dns-api-provisioner/WORKER.md`
 - `xray-endpoint-provisioner` -> `group/workers/xray-endpoint-provisioner/WORKER.md`
@@ -44,11 +45,13 @@ Workers are internal modules, not separately installed Codex skills. Before rout
 ## Workflow
 
 1. Read `references/production-skill-architecture.md`, `references/failure-modes.md`, and `references/group-contract.md`.
-2. Classify the request as read-only, draft-source, mutation, diagnostics, client JSON, split routing, or observability.
+2. Classify the request as endpoint-domain selection, read-only, draft-source, mutation, diagnostics, client JSON, split routing, or observability.
 3. Propagate only scoped active alarms that apply to the requested task surface.
-4. Route to the smallest worker in the Worker Registry that owns the write zone.
-5. Prefer deterministic helper scripts over freeform reconstruction when a matching script exists.
-6. Require evidence before acceptance.
+4. Route missing, ambiguous, or "no domain yet" endpoint FQDN/domain strategy requests to `dns-endpoint-selector` before DNS authority, server build, or client artifact work.
+5. Route to the smallest worker in the Worker Registry that owns the write zone.
+6. Require an accepted `endpoint-domain-decision.json` before DNS API provisioning, endpoint inventory finalization, server build, or client artifact export when the endpoint FQDN is not already proven.
+7. Prefer deterministic helper scripts over freeform reconstruction when a matching script exists.
+8. Require evidence before acceptance.
 
 ## Operational Script Registry
 
@@ -76,6 +79,8 @@ Sequential by default when workers share evidence, write zones, or acceptance ga
 ## Stop Rules
 
 Return `blocked` instead of expanding scope when approval, secret boundary, DNS authority, Xray/client compatibility, rollback, or evidence required for the requested task surface is missing.
+
+For endpoint-domain selection, return `blocked` when the user has not chosen among owned root domain, owned subdomain, or FreeDNS fallback; when root/www/mail impact is unclear; when FreeDNS is treated as production-equivalent to an owned domain; or when a raw FreeDNS update URL/token would be written into a file-bound artifact.
 
 ## Completion Vs Acceptance
 

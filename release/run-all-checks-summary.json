@@ -12,7 +12,7 @@
   "single_container_check": {
     "status": "passed",
     "visible_skill_count": 1,
-    "internal_worker_count": 9
+    "internal_worker_count": 10
   },
   "fi_quick_start": {
     "build_package": "working_artifact",

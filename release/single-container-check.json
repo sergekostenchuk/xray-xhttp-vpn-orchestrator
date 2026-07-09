@@ -10,6 +10,7 @@
     "group/workers/dns-api-provisioner/WORKER.md",
     "group/workers/split-routing-auditor/WORKER.md",
     "group/workers/xray-xhttp-context-auditor/WORKER.md",
+    "group/workers/dns-endpoint-selector/WORKER.md",
     "group/workers/dns-delegation-advisor/WORKER.md",
     "group/workers/observability-netmon-planner/WORKER.md",
     "group/workers/xray-endpoint-provisioner/WORKER.md",

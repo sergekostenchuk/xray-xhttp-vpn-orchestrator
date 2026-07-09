@@ -1,6 +1,6 @@
 {
   "name": "xray-xhttp-vpn-orchestrator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sanitized public skill package for safe Xray/VLESS/XHTTP VPN orchestration across Codex and portable agent targets.",
   "type": "commonjs",
   "license": "Apache-2.0",

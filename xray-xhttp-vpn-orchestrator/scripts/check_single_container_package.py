@@ -13,6 +13,7 @@ from xhttp_facts import write_json
 EXPECTED_WORKERS = {
     "dns-api-provisioner",
     "dns-delegation-advisor",
+    "dns-endpoint-selector",
     "observability-netmon-planner",
     "runtime-diagnostics",
     "split-routing-auditor",

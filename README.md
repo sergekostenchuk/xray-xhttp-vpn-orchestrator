@@ -26,6 +26,7 @@ Markdown versions:
 
 - it classifies a request as DNS, server build, deployment, client artifacts, split routing, diagnostics, or observability;
 - it routes the work to internal worker modules under `group/workers/*/WORKER.md`;
+- it asks the user to choose a safe endpoint-domain strategy before build work when the domain is missing or ambiguous;
 - it generates deterministic server/client artifacts with scripts under `scripts/`;
 - it blocks unsafe live mutation unless the user explicitly approves it and the matching gate is used;
 - it keeps public documentation free of raw UUIDs, client links, tokens, private keys, and raw logs.
@@ -48,6 +49,7 @@ It is probably too heavy if you only need to paste one VLESS URI into one app on
 The current package can:
 
 - validate endpoint inventory and split-routing JSON;
+- choose and normalize endpoint-domain strategy: owned root domain, owned subdomain, or FreeDNS/shared-domain fallback;
 - probe DNS authority and plan Cloudflare DNS records;
 - build an Xray/VLESS/XHTTP server package from structured facts;
 - generate one client artifact directory per physical device;
@@ -59,6 +61,20 @@ The current package can:
 - redact generated artifacts before anything is copied into public docs or a wiki.
 
 Real device import/connect proof still requires device-side smoke tests in the target client apps.
+
+## Endpoint Domain Choice
+
+Before DNS, server build, or client artifact work, the orchestrator can route missing or ambiguous domain requests to `dns-endpoint-selector`.
+
+The selector produces an `endpoint-domain-decision.json` contract with:
+
+- selected endpoint FQDN;
+- strategy: owned root domain, owned subdomain, or FreeDNS fallback;
+- provider/apply mode;
+- downstream fields for server facts, SNI, nginx `server_name`, and client endpoint;
+- risk warnings and required evidence.
+
+The recommended path is a dedicated owned subdomain such as `vpn.example.net`. Root domains require explicit root/www/mail impact review. FreeDNS/shared-domain endpoints are fallback only: they may be useful when the user has no domain, but they carry reputation, availability, account-policy, and ownership-control risks. The package does not automate FreeDNS account creation, web-panel login, captcha handling, or HTML form scraping, and it must not store token-bearing FreeDNS update URLs.
 
 ## Main Output Contract
 
@@ -247,6 +263,7 @@ Static validation is not the same as live client proof. Real production confiden
 
 - понять тип задачи: DNS, сборка сервера, деплой, клиентские конфиги, split routing, диагностика или мониторинг;
 - прочитать нужный внутренний worker из `group/workers/*/WORKER.md`;
+- выбрать безопасную стратегию endpoint-домена, если домен отсутствует или неоднозначен;
 - сгенерировать серверные и клиентские артефакты через `scripts/`;
 - не менять DNS/VPS/router/nginx/Xray без явного подтверждения;
 - не записывать в публичные документы UUID, client links, токены, приватные ключи и сырые логи.
@@ -267,6 +284,7 @@ Static validation is not the same as live client proof. Real production confiden
 Текущая версия умеет:
 
 - валидировать inventory endpoint-ов и split-routing JSON;
+- выбирать стратегию endpoint-домена: свой root domain, поддомен своего домена или FreeDNS/shared-domain fallback;
 - проверять DNS authority и планировать Cloudflare DNS records;
 - собирать пакет Xray/VLESS/XHTTP сервера из структурированных facts;
 - генерировать отдельную папку артефактов на каждое устройство;
@@ -278,6 +296,20 @@ Static validation is not the same as live client proof. Real production confiden
 - очищать артефакты перед публикацией в wiki/docs.
 
 Реальная проверка импорта и подключения всё равно делается на физических клиентах: v2rayN, v2rayNG, Nekoray, Shadowrocket, Streisand, Happ и других.
+
+## Выбор Endpoint-Домена
+
+Если endpoint-домен не выбран, skill сначала ведёт пользователя через `dns-endpoint-selector`, а не сразу собирает сервер или клиентские конфиги.
+
+Worker формирует `endpoint-domain-decision.json`:
+
+- выбранный FQDN;
+- стратегия: root-домен, поддомен своего домена или FreeDNS fallback;
+- provider/apply mode;
+- поля для server facts, SNI, nginx `server_name` и client endpoint;
+- предупреждения о рисках и список evidence.
+
+Практичный default — отдельный поддомен своего домена, например `vpn.example.net`. Root-домен требует отдельной проверки влияния на root/www/mail. FreeDNS/shared-domain — только fallback, если своего домена нет: там выше риски репутации, доступности, политики аккаунта и контроля имени. Пакет не автоматизирует создание FreeDNS-аккаунта, вход в web-panel, captcha, HTML-form scraping и не должен хранить FreeDNS update URL/token.
 
 ## Главный Итоговый Артефакт
 

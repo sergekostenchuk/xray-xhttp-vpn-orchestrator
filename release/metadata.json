@@ -8,7 +8,7 @@
   "archive": "../xray-xhttp-vpn-orchestrator-public.tar.gz",
   "skill_container": "xray-xhttp-vpn-orchestrator",
   "visible_skill_count": 1,
-  "internal_worker_count": 9,
+  "internal_worker_count": 10,
   "primary_client_artifact": "clients/<identity_ref>/xray-client-full-split.json",
   "fallback_client_artifact": "clients/<identity_ref>/vless-uri.txt",
   "documentation": [
