@@ -67,6 +67,62 @@ COUNTRY_ALIASES = {
 }
 
 
+RU_DIRECT_DOMAINS = (
+    # Government.
+    "gosuslugi.ru",
+    "gu-st.ru",
+    "esia.gosuslugi.ru",
+    "dom.gosuslugi.ru",
+    "lk.gosuslugi.ru",
+    "nalog.ru",
+    "mos.ru",
+    "mosreg.ru",
+    "rosreestr.gov.ru",
+    "fssp.gov.ru",
+    "gibdd.ru",
+    # Banks and payments.
+    "sberbank.ru",
+    "alfabank.ru",
+    "tinkoff.ru",
+    "vtb.ru",
+    "gazprombank.ru",
+    "yoomoney.ru",
+    "yookassa.ru",
+    # Social and media.
+    "vk.com",
+    "vk.me",
+    "vkontakte.ru",
+    "userapi.com",
+    "vk-cdn.net",
+    "ok.ru",
+    "rutube.ru",
+    "kinopoisk.ru",
+    "ivi.ru",
+    "start.ru",
+    "okko.tv",
+    # Yandex, Mail.ru, and the RU ecosystem.
+    "yandex.ru",
+    "yandex.net",
+    "ya.ru",
+    "yastatic.net",
+    "dzen.ru",
+    "mail.ru",
+    # Commerce and maps.
+    "avito.ru",
+    "2gis.ru",
+    "2gis.com",
+    "ozon.ru",
+    "wildberries.ru",
+    "pochta.ru",
+)
+
+RU_DIRECT_ZONE_PATTERNS = (
+    "regexp:.*\\.ru$",
+    "regexp:.*\\.su$",
+    "regexp:.*\\.xn--p1ai$",
+)
+
+
 def _country_code_from_value(value) -> str | None:
     if value in (None, ""):
         return None
@@ -399,7 +455,10 @@ def build_split_routing_rules(proxy_tag: str) -> list[dict]:
         },
         {
             "type": "field",
-            "domain": ["geosite:private", "domain:.ru", "regexp:.*\\.ru$"],
+            "domain": [
+                *(f"domain:{domain}" for domain in RU_DIRECT_DOMAINS),
+                *RU_DIRECT_ZONE_PATTERNS,
+            ],
             "outboundTag": "direct",
         },
         {
@@ -409,6 +468,9 @@ def build_split_routing_rules(proxy_tag: str) -> list[dict]:
         },
         {
             "type": "field",
+            "ip": ["1.1.1.1", "8.8.8.8"],
+            "port": "53",
+            "network": "tcp,udp",
             "outboundTag": proxy_tag,
         },
     ]
@@ -674,7 +736,7 @@ def export_artifacts(packet: dict, out_dir: Path) -> dict:
         "# Import Notes",
         "",
         "- Use `clients/client-targets.json` as the authoritative per-device import map.",
-        "- Primary Xray-family artifact: each identity's `xray-client-full-split.json` with endpoint, UUID, XHTTP transport, TLS/SNI/path/mode, DNS policy, RU/private direct rules, and proxy catch-all.",
+        "- Primary Xray-family artifact: each identity's `xray-client-full-split.json` with endpoint, UUID, XHTTP transport, TLS/SNI/path/mode, DNS policy, RU/private direct rules, and proxy as the first/default outbound.",
         "- Fallback link artifact: each identity's `vless-uri.txt` for clients that only import VLESS links.",
         "- VLESS URI targets: v2rayN, v2rayNG, Nekoray, Shadowrocket, Streisand, Happ when the installed build supports VLESS XHTTP.",
         "- Xray-family custom clients: prefer each identity's `xray-client-full-split.json`; use `xray-outbound.json` only as a reusable outbound block.",

@@ -102,7 +102,7 @@ Every accepted worker output must cite generated artifacts, command output, conf
 
 Before depending on helper scripts or external tools, verify tool reality and record missing/fallback/manual-approval states.
 
-`dig`, `whois`, `xray`, `sing-box`, `mihomo`, SSH, and Cloudflare API access are optional per task. Missing optional tools downgrade or block only the claim they would prove; they must not be replaced with fake evidence. `passed_static` means local structure/parser checks passed but runtime/client execution was not proven by the external binary.
+`dig`, `whois`, `sing-box`, `mihomo`, SSH, and Cloudflare API access are optional per task. Missing optional tools downgrade or block only the claim they would prove; they must not be replaced with fake evidence. The release gate is different: `scripts/run_xray_runtime_regression.py` must acquire the exact official Xray artifact pinned in `references/xray-compatibility-matrix.json`, verify its SHA-256 before execution, and parse the generated server plus every primary full-client JSON. A missing or red parser gate blocks release acceptance and cannot degrade to `passed_static`. Parser validity still does not prove live connectivity, route selection, or physical-client import.
 
 ## Final Review
 

@@ -30,6 +30,36 @@ ALLOWED_COMPAT = {
     "unsupported",
 }
 
+EFFECTIVE_FIELD_RULE_KEYS = {
+    "domain",
+    "ip",
+    "port",
+    "sourcePort",
+    "network",
+    "source",
+    "user",
+    "inboundTag",
+    "protocol",
+    "attrs",
+}
+
+REQUIRED_DIRECT_DOMAIN_MARKERS = {
+    "domain:gosuslugi.ru",
+    "domain:sberbank.ru",
+    "domain:vk.com",
+    "domain:yandex.ru",
+    "domain:mail.ru",
+    "domain:ozon.ru",
+    "domain:wildberries.ru",
+    "regexp:.*\\.ru$",
+    "regexp:.*\\.su$",
+    "regexp:.*\\.xn--p1ai$",
+}
+
+
+def effective_field_rule_keys(rule: dict) -> set[str]:
+    return {key for key in EFFECTIVE_FIELD_RULE_KEYS if rule.get(key) not in (None, "", [], {})}
+
 
 def scan_placeholders(text: str) -> list[str]:
     hits = []
@@ -98,20 +128,36 @@ def validate_xray_full_client_json(config: dict) -> list[str]:
     if not isinstance(rules, list) or not rules:
         errors.append("missing routing.rules")
         return errors
-    serialized = "\n".join(json.dumps(rule, sort_keys=True) for rule in rules if isinstance(rule, dict))
-    if "geoip:ru" not in serialized and "domain:.ru" not in serialized and "regexp:.*\\\\.ru$" not in serialized:
-        errors.append("missing RU direct routing marker")
-    if "geoip:private" not in serialized and "geosite:private" not in serialized:
+    for index, rule in enumerate(rules):
+        if not isinstance(rule, dict):
+            errors.append(f"routing.rules[{index}] must be an object")
+            continue
+        if rule.get("type", "field") == "field" and not effective_field_rule_keys(rule):
+            errors.append(f"routing.rules[{index}] has no effective match fields")
+
+    direct_rules = [rule for rule in rules if isinstance(rule, dict) and rule.get("outboundTag") == "direct"]
+    direct_domains = {
+        value
+        for rule in direct_rules
+        for value in (rule.get("domain") or [])
+        if isinstance(value, str)
+    }
+    missing_domain_markers = sorted(REQUIRED_DIRECT_DOMAIN_MARKERS - direct_domains)
+    if missing_domain_markers:
+        errors.append(f"missing required direct domain markers: {', '.join(missing_domain_markers)}")
+    direct_ips = {
+        value
+        for rule in direct_rules
+        for value in (rule.get("ip") or [])
+        if isinstance(value, str)
+    }
+    if "geoip:ru" not in direct_ips:
+        errors.append("missing geoip:ru direct routing marker")
+    if "geoip:private" not in direct_ips:
         errors.append("missing private direct routing marker")
-    if not any(
-        isinstance(rule, dict)
-        and str(rule.get("outboundTag", "")).startswith("proxy")
-        and not rule.get("domain")
-        and not rule.get("ip")
-        and not rule.get("protocol")
-        for rule in rules
-    ):
-        errors.append("missing explicit proxy catch-all rule")
+    first_outbound_tag = outbounds[0].get("tag") if isinstance(outbounds[0], dict) else None
+    if not first_outbound_tag or not str(first_outbound_tag).startswith("proxy"):
+        errors.append("first outbound must be proxy so unmatched traffic defaults to proxy")
     return errors
 
 

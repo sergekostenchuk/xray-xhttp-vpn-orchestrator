@@ -1,0 +1,25 @@
+{
+  "artifacts": {
+    "darwin-arm64": {
+      "archive_name": "Xray-macos-arm64-v8a.zip",
+      "checksum_source_url": "https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-macos-arm64-v8a.zip.dgst",
+      "download_url": "https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-macos-arm64-v8a.zip",
+      "sha256": "2e93a67e8aa1936ecefb307e120830fcbd4c643ab9b1c46a2d0838d5f8409eaf"
+    },
+    "linux-amd64": {
+      "archive_name": "Xray-linux-64.zip",
+      "checksum_source_url": "https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-linux-64.zip.dgst",
+      "download_url": "https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-linux-64.zip",
+      "sha256": "23cd9af937744d97776ee35ecad4972cf4b2109d1e0fe6be9930467608f7c8ae"
+    }
+  },
+  "claim_scope": "Parser compatibility for generated server and Xray full-client JSON only; this is not a live connection, traffic-routing, DNS-leak, or physical-client import claim.",
+  "release": {
+    "channel": "stable",
+    "published_at": "2026-03-27T17:51:11Z",
+    "source_url": "https://github.com/XTLS/Xray-core/releases/tag/v26.3.27",
+    "tag": "v26.3.27"
+  },
+  "schema_version": "xray-runtime-compatibility.2026-07-09.v1",
+  "verified_at": "2026-07-09"
+}

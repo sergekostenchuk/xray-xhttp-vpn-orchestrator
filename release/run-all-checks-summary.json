@@ -1,13 +1,28 @@
 {
-  "report_version": "xray-xhttp-public-release-checks.2026-07-09.v1",
-  "status": "passed",
+  "report_version": "xray-xhttp-public-release-checks.2026-07-09.v2",
+  "status": "passed_candidate_draft_pr_open",
+  "unit_tests": {
+    "passed": 22,
+    "failed": 0
+  },
   "run_all_checks": {
-    "total": 8,
-    "passed": 8,
+    "total": 9,
+    "passed": 9,
     "failed": 0,
     "skipped": 0,
     "pass_rate": 1.0,
     "release_ready_checks_passed": true
+  },
+  "xray_runtime_regression": {
+    "status": "passed",
+    "pinned_tag": "v26.3.27",
+    "checksum_verified_before_execution": true,
+    "old_fixture_returncode": 23,
+    "old_fixture_failure_matched": "no effective fields",
+    "generated_server_returncode": 0,
+    "generated_primary_client_count": 3,
+    "generated_primary_clients_passed": 3,
+    "claim_scope": "parser_validity_only"
   },
   "single_container_check": {
     "status": "passed",
@@ -23,6 +38,8 @@
   },
   "notes": [
     "Raw run-all-checks output is not stored in this public package because it contains local absolute command paths.",
-    "Generated FI quick-start outputs were written to /tmp during validation and are not included in this package because they contain generated UUID material."
+    "Generated FI quick-start outputs were written to /tmp during validation and are not included in this package because they contain generated UUID material.",
+    "The corrective candidate is committed and pushed on codex/fix-xray-client-runtime-gate in draft PR #1; it is not merged, tagged, released, installed, or published to npm.",
+    "Parser validity does not prove live connectivity, actual route selection, DNS-leak behavior, or physical-client import."
   ]
 }

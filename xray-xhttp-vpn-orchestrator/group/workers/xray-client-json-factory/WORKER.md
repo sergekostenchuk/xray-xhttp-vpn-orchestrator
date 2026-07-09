@@ -35,7 +35,7 @@ Use this skill to draft client profile manifests, import artifacts, and identity
 3. Store only `uuid_secret_ref` and redacted hashes in docs.
 4. Generate private artifacts with `scripts/export_xray_artifacts.py --input <server-facts-or-xray-json> --out <private-out-dir>`.
 5. Validate generated artifacts with `scripts/validate_client_artifacts.py <private-out-dir>/client-artifacts.manifest.json --output <report.json>`.
-6. Validate the primary Xray artifact with `scripts/validate_split_routing.py --input <private-out-dir>/clients/<identity_ref>/xray-client-full-split.json --output <report.json>`.
+6. Validate the primary Xray artifact with `scripts/validate_split_routing.py --input <private-out-dir>/clients/<identity_ref>/xray-client-full-split.json --output <report.json>`; reject every field rule without an effective matcher and require the proxy to be the first outbound for unmatched traffic.
 7. Hand off runtime routing assertions to `split-routing-auditor`.
 
 ## Failure Modes
@@ -48,7 +48,7 @@ One correction pass for duplicate or malformed manifest; no retry for missing se
 
 ## Evidence Rule
 
-Client acceptance requires redacted manifest, config hash, and import support evidence.
+Client acceptance requires a redacted manifest, config hash, import support evidence, and acceptance by the pinned official Xray parser. Static validation alone is not runtime acceptance.
 
 ## Tool Verification
 
