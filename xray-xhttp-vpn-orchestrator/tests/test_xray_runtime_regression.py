@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import io
 import sys
 import tempfile
 import zipfile
@@ -14,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from run_xray_runtime_regression import (
     RuntimeGateError,
     acquire_archive,
+    download_archive,
     extract_runtime,
     load_policy,
     sanitize_text,
@@ -104,3 +106,51 @@ def test_archive_missing_binary_is_security_blocked() -> None:
             assert "xray" in str(exc)
         else:
             raise AssertionError("archive without the Xray binary was accepted")
+
+
+def test_download_retries_once_then_succeeds() -> None:
+    calls = []
+
+    def opener(request, timeout):
+        calls.append((request.full_url, timeout))
+        if len(calls) == 1:
+            raise OSError("transient fixture failure")
+        return io.BytesIO(b"verified-archive-fixture")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        destination = Path(tmp) / "archive.partial"
+        used_attempt = download_archive(
+            "https://example.invalid/Xray-test.zip",
+            destination,
+            attempts=2,
+            timeout_seconds=7,
+            opener=opener,
+        )
+        assert used_attempt == 2
+        assert destination.read_bytes() == b"verified-archive-fixture"
+        assert calls == [
+            ("https://example.invalid/Xray-test.zip", 7),
+            ("https://example.invalid/Xray-test.zip", 7),
+        ]
+
+
+def test_download_failure_is_bounded_and_cleans_partial() -> None:
+    def opener(request, timeout):
+        raise OSError("persistent fixture failure")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        destination = Path(tmp) / "archive.partial"
+        try:
+            download_archive(
+                "https://example.invalid/Xray-test.zip",
+                destination,
+                attempts=2,
+                timeout_seconds=3,
+                opener=opener,
+            )
+        except RuntimeGateError as exc:
+            assert exc.failure_mode == "tool_unavailable"
+            assert "after 2 attempts" in str(exc)
+            assert not destination.exists()
+        else:
+            raise AssertionError("persistent download failure was accepted")

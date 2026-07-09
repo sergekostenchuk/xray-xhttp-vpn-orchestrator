@@ -28,7 +28,7 @@
     "xray-xhttp-vpn-orchestrator/assets/examples/fi-xhttp-443-new-users-build-input.json"
   ],
   "checks": [
-    "unit_tests: 20/20 passed",
+    "unit_tests: 22/22 passed",
     "run_all_checks: 9/9 passed",
     "pinned_xray_runtime_regression: passed",
     "old_matcherless_fixture: rejected_as_expected",
@@ -42,7 +42,7 @@
   "runtime_parser_scope": "Pinned official Xray parser acceptance only; no live-connect, route-selection, DNS-leak, or physical-client import claim.",
   "publication": {
     "candidate_branch": "codex/fix-xray-client-runtime-gate",
-    "candidate_commit": "1974df2bfa37a11bc9cef6d0c34501ecbc254197",
+    "implementation_commit": "1974df2bfa37a11bc9cef6d0c34501ecbc254197",
     "candidate_push": "performed",
     "draft_pull_request": "https://github.com/sergekostenchuk/xray-xhttp-vpn-orchestrator/pull/1",
     "merge": "not_run",

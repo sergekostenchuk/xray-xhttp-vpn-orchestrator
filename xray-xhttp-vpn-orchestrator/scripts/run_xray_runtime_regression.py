@@ -96,6 +96,34 @@ def current_platform_key() -> str:
     raise RuntimeGateError(f"unsupported parser-gate platform: {system}/{machine}", "tool_unavailable")
 
 
+def download_archive(
+    url: str,
+    destination: Path,
+    *,
+    attempts: int = 2,
+    timeout_seconds: int = 30,
+    opener=None,
+) -> int:
+    if attempts < 1:
+        raise ValueError("attempts must be at least one")
+    open_url = opener or urllib.request.urlopen
+    request = urllib.request.Request(url, headers={"User-Agent": "xray-xhttp-runtime-gate/1"})
+    last_error: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        destination.unlink(missing_ok=True)
+        try:
+            with open_url(request, timeout=timeout_seconds) as response, destination.open("wb") as output:
+                shutil.copyfileobj(response, output)
+            return attempt
+        except Exception as exc:
+            destination.unlink(missing_ok=True)
+            last_error = exc
+    raise RuntimeGateError(
+        f"pinned Xray artifact download failed after {attempts} attempts: {last_error}",
+        "tool_unavailable",
+    ) from last_error
+
+
 def acquire_archive(artifact: dict[str, str], cache_dir: Path, supplied_archive: Path | None) -> tuple[Path, str]:
     cache_dir.mkdir(parents=True, exist_ok=True)
     if supplied_archive:
@@ -108,12 +136,8 @@ def acquire_archive(artifact: dict[str, str], cache_dir: Path, supplied_archive:
         source = "downloaded_from_pinned_official_url"
         if not archive.exists():
             partial = archive.with_suffix(archive.suffix + ".partial")
-            try:
-                urllib.request.urlretrieve(artifact["download_url"], partial)
-                partial.replace(archive)
-            except Exception as exc:
-                partial.unlink(missing_ok=True)
-                raise RuntimeGateError(f"pinned Xray artifact download failed: {exc}", "tool_unavailable") from exc
+            download_archive(artifact["download_url"], partial)
+            partial.replace(archive)
     actual = sha256_file(archive)
     if actual != artifact["sha256"]:
         raise RuntimeGateError(
@@ -260,6 +284,11 @@ def run_gate(
             "status": status,
             "failure_mode": None if status == "passed" else "regression_detected",
             "claim_scope": policy["claim_scope"],
+            "ci_context": {
+                "github_sha": os.environ.get("GITHUB_SHA"),
+                "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+                "github_workflow": os.environ.get("GITHUB_WORKFLOW"),
+            },
             "pin": {
                 "tag": policy["release"]["tag"],
                 "channel": policy["release"]["channel"],
@@ -300,6 +329,7 @@ def run_gate(
             "schema_version": "xray-old-vs-fixed.2026-07-09.v1",
             "status": status,
             "pinned_xray_tag": policy["release"]["tag"],
+            "github_sha": os.environ.get("GITHUB_SHA"),
             "old_fixture": {
                 "expected": "rejected_no_effective_fields",
                 "returncode": old["returncode"],

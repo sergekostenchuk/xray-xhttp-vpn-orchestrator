@@ -9,6 +9,7 @@ jobs:
   python-tests:
     name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -34,9 +35,22 @@ jobs:
       - name: FI quick-start smoke
         run: npm run test:quickstart
 
+      - name: Upload sanitized runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: xray-runtime-evidence-py${{ matrix.python-version }}-${{ github.sha }}
+          path: |
+            /tmp/xray-xhttp-npm-release-checks/run-all-checks.json
+            /tmp/xray-xhttp-npm-release-checks/xray-runtime/xray-client-config-test.json
+            /tmp/xray-xhttp-npm-release-checks/xray-runtime/old-vs-fixed.json
+          if-no-files-found: error
+          retention-days: 14
+
   npm-package:
     name: npm package dry-run
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -56,6 +70,7 @@ jobs:
   sanitation:
     name: repository sanitation
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4

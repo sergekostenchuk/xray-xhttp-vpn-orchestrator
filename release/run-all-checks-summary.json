@@ -2,7 +2,7 @@
   "report_version": "xray-xhttp-public-release-checks.2026-07-09.v2",
   "status": "passed_candidate_draft_pr_open",
   "unit_tests": {
-    "passed": 20,
+    "passed": 22,
     "failed": 0
   },
   "run_all_checks": {

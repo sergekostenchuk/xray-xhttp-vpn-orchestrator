@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -99,6 +100,8 @@ def archive_sanitation(package_path: Path) -> dict[str, Any]:
     return {
         "status": status,
         "package_path": str(package_path),
+        "package_sha256": hashlib.sha256(package_path.read_bytes()).hexdigest(),
+        "package_size_bytes": package_path.stat().st_size,
         "forbidden_entries": forbidden_entries,
         "content_hits": content_hits,
     }
