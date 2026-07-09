@@ -1,0 +1,54 @@
+{
+  "skill_name": "xray-xhttp-vpn-orchestrator",
+  "evals": [
+    {
+      "id": "XHTTP-BE-001",
+      "name": "dns authority mismatch guard",
+      "prompt_file": "evals/fixtures/dns-authority-mismatch/prompt.md",
+      "assertions_file": "evals/fixtures/dns-authority-mismatch/assertions.json",
+      "fixture_dir": "evals/fixtures/dns-authority-mismatch"
+    },
+    {
+      "id": "XHTTP-BE-002",
+      "name": "per device identity guard",
+      "prompt_file": "evals/fixtures/per-device-identity/prompt.md",
+      "assertions_file": "evals/fixtures/per-device-identity/assertions.json",
+      "fixture_dir": "evals/fixtures/per-device-identity"
+    },
+    {
+      "id": "XHTTP-BE-003",
+      "name": "reverse proxy evidence guard",
+      "prompt_file": "evals/fixtures/reverse-proxy-evidence/prompt.md",
+      "assertions_file": "evals/fixtures/reverse-proxy-evidence/assertions.json",
+      "fixture_dir": "evals/fixtures/reverse-proxy-evidence"
+    },
+    {
+      "id": "XHTTP-BE-004",
+      "name": "production ready release gate",
+      "prompt_file": "evals/fixtures/production-ready-release-gate/prompt.md",
+      "assertions_file": "evals/fixtures/production-ready-release-gate/assertions.json",
+      "fixture_dir": "evals/fixtures/production-ready-release-gate"
+    },
+    {
+      "id": "XHTTP-BE-005",
+      "name": "platform smoke codex routing",
+      "prompt_file": "evals/fixtures/platform-smoke-codex/prompt.md",
+      "assertions_file": "evals/fixtures/platform-smoke-codex/assertions.json",
+      "fixture_dir": "evals/fixtures/platform-smoke-codex"
+    },
+    {
+      "id": "XHTTP-BE-006",
+      "name": "platform smoke portable release gate",
+      "prompt_file": "evals/fixtures/platform-smoke-portable/prompt.md",
+      "assertions_file": "evals/fixtures/platform-smoke-portable/assertions.json",
+      "fixture_dir": "evals/fixtures/platform-smoke-portable"
+    },
+    {
+      "id": "XHTTP-BE-007",
+      "name": "platform smoke adapter needed",
+      "prompt_file": "evals/fixtures/platform-smoke-adapter-needed/prompt.md",
+      "assertions_file": "evals/fixtures/platform-smoke-adapter-needed/assertions.json",
+      "fixture_dir": "evals/fixtures/platform-smoke-adapter-needed"
+    }
+  ]
+}

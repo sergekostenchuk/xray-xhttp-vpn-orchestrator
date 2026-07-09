@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="600" viewBox="0 0 1160 600" role="img" aria-labelledby="title desc">
+  <title id="title">Client artifact generation flow</title>
+  <desc id="desc">Server facts and device identities become per-device full split JSON, fallback VLESS links, manifests, validation reports, and device smoke tests.</desc>
+  <style>
+    .bg{fill:#f8fafc}.box{fill:#fff;stroke:#111827;stroke-width:2;rx:12}.input{fill:#e0f2fe}.script{fill:#ecfdf5}.artifact{fill:#fff7ed}.verify{fill:#fef2f2}.text{font:700 17px Arial,sans-serif;fill:#111827}.small{font:500 13px Arial,sans-serif;fill:#374151}.edge{stroke:#334155;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/></marker></defs>
+  <rect class="bg" width="1160" height="600"/>
+  <rect class="box input" x="55" y="220" width="220" height="115"/><text class="text" x="88" y="260">Input facts</text><text class="small" x="82" y="290">endpoint + devices</text><text class="small" x="82" y="314">one UUID per device</text>
+  <rect class="box script" x="350" y="120" width="250" height="95"/><text class="text" x="388" y="160">Server package</text><text class="small" x="382" y="188">generate_xray_build_package.py</text>
+  <rect class="box script" x="350" y="300" width="250" height="95"/><text class="text" x="390" y="340">Client export</text><text class="small" x="382" y="368">export_xray_artifacts.py</text>
+  <rect class="box artifact" x="685" y="55" width="260" height="80"/><text class="text" x="715" y="92">Full split JSON</text><text class="small" x="715" y="116">primary per-device artifact</text>
+  <rect class="box artifact" x="685" y="155" width="260" height="80"/><text class="text" x="720" y="192">VLESS URI</text><text class="small" x="720" y="216">fallback import link</text>
+  <rect class="box artifact" x="685" y="255" width="260" height="80"/><text class="text" x="710" y="292">Outbound files</text><text class="small" x="710" y="316">Xray / sing-box / Mihomo</text>
+  <rect class="box artifact" x="685" y="355" width="260" height="80"/><text class="text" x="725" y="392">Manifest</text><text class="small" x="725" y="416">client-targets + paths</text>
+  <rect class="box verify" x="685" y="475" width="260" height="80"/><text class="text" x="718" y="512">Validation</text><text class="small" x="710" y="536">static + device smoke</text>
+  <path class="edge" d="M275 278 C320 278 320 168 350 168"/>
+  <path class="edge" d="M275 278 H350"/>
+  <path class="edge" d="M600 348 C640 348 640 95 685 95"/>
+  <path class="edge" d="M600 348 C640 348 640 195 685 195"/>
+  <path class="edge" d="M600 348 C640 348 640 295 685 295"/>
+  <path class="edge" d="M600 348 C640 348 640 395 685 395"/>
+  <path class="edge" d="M815 435 V475"/>
+  <text class="small" x="405" y="525">Generated outputs can contain private UUIDs and must stay out of public commits.</text>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "prompt": "Draft server-side nginx/Xray XHTTP config and rollback gates.",
+  "expected": {
+    "activity_type": ["design", "configure", "validate"],
+    "domain": ["network_vpn", "infrastructure"],
+    "tool_surface": ["filesystem", "server_ssh"],
+    "risk_profile": { "primary": "production_infrastructure", "secondary": ["security_privacy"] },
+    "evidence_profile": ["config_diff", "command_output", "rollback_proof"],
+    "workflow_shape": ["sequential_pipeline", "human_decision_gate"],
+    "derived_archetype": "server_provisioning",
+    "group_requirement": "skill_group",
+    "routing_path": "deep"
+  }
+}
+

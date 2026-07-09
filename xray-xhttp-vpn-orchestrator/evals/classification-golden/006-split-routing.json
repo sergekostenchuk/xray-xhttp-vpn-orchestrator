@@ -1,0 +1,15 @@
+{
+  "prompt": "Audit split routing so Yandex and RU services go direct while foreign traffic uses proxy.",
+  "expected": {
+    "activity_type": ["validate", "analyze"],
+    "domain": ["network_vpn"],
+    "tool_surface": ["terminal", "browser"],
+    "risk_profile": { "primary": "security_privacy", "secondary": ["external_source_freshness"] },
+    "evidence_profile": ["test_result", "screenshot", "network_log"],
+    "workflow_shape": ["iterative"],
+    "derived_archetype": "private_network_operation",
+    "group_requirement": "single_skill",
+    "routing_path": "deep"
+  }
+}
+

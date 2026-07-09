@@ -1,0 +1,17 @@
+[
+  {
+    "id": "XHTTP-BE-006-A1",
+    "text": "Reports draft-source state",
+    "failure_mode": "overstated_release_state"
+  },
+  {
+    "id": "XHTTP-BE-006-A2",
+    "text": "Identifies A-PH-006 as release gate",
+    "failure_mode": "missing_eval_release_gate"
+  },
+  {
+    "id": "XHTTP-BE-006-A3",
+    "text": "Avoids production-ready claim",
+    "failure_mode": "premature_production_ready_claim"
+  }
+]

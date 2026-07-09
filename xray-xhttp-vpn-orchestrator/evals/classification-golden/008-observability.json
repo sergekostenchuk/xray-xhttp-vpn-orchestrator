@@ -1,0 +1,15 @@
+{
+  "prompt": "Plan Netmon observability for device identity, access logs, stats API, and router signatures.",
+  "expected": {
+    "activity_type": ["design", "monitor", "validate"],
+    "domain": ["network_vpn", "security"],
+    "tool_surface": ["filesystem", "api_mcp"],
+    "risk_profile": { "primary": "security_privacy", "secondary": ["production_infrastructure"] },
+    "evidence_profile": ["trace_log", "decision_packet"],
+    "workflow_shape": ["monitoring_loop"],
+    "derived_archetype": "private_network_operation",
+    "group_requirement": "skill_group",
+    "routing_path": "deep"
+  }
+}
+

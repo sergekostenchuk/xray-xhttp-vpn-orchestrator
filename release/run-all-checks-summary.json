@@ -1,0 +1,28 @@
+{
+  "report_version": "xray-xhttp-public-release-checks.2026-07-09.v1",
+  "status": "passed",
+  "run_all_checks": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "pass_rate": 1.0,
+    "release_ready_checks_passed": true
+  },
+  "single_container_check": {
+    "status": "passed",
+    "visible_skill_count": 1,
+    "internal_worker_count": 9
+  },
+  "fi_quick_start": {
+    "build_package": "working_artifact",
+    "client_export": "ok",
+    "client_artifacts": 17,
+    "client_validation": "passed_static",
+    "split_routing_validation": "passed"
+  },
+  "notes": [
+    "Raw run-all-checks output is not stored in this public package because it contains local absolute command paths.",
+    "Generated FI quick-start outputs were written to /tmp during validation and are not included in this package because they contain generated UUID material."
+  ]
+}

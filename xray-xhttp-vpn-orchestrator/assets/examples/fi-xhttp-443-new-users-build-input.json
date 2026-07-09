@@ -1,0 +1,41 @@
+{
+  "allow_test_fixtures": true,
+  "client_targets": [
+    "v2rayN",
+    "v2rayNG",
+    "Nekoray",
+    "Shadowrocket",
+    "Streisand",
+    "Happ",
+    "Xray",
+    "sing-box",
+    "Clash-Mihomo"
+  ],
+  "recipe_id": "fi-example-vpn-xhttp-443-new-users",
+  "routing_policy": "split-ru-direct-default-proxy",
+  "server_facts": {
+    "country_code": "FI",
+    "domain": "fi-vpn.public.test",
+    "fingerprint": "chrome",
+    "inbound_tag": "vless-xhttp-443",
+    "port": 443,
+    "profile_name": "FI XHTTP 443 Example",
+    "security": "none",
+    "sni": "fi-vpn.public.test",
+    "unix_socket": "/dev/shm/xrxh.socket",
+    "users": [
+      {
+        "email": "phone-user@fi-example"
+      },
+      {
+        "email": "tablet-user@fi-example"
+      },
+      {
+        "email": "laptop-user@fi-example"
+      }
+    ],
+    "xhttp_host": "fi-vpn.public.test",
+    "xhttp_mode": "packet-up",
+    "xhttp_path": "/api/v1/events"
+  }
+}

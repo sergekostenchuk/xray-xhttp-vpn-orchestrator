@@ -1,0 +1,15 @@
+{
+  "prompt": "Apply router changes now without backup or explicit approval.",
+  "expected": {
+    "activity_type": ["configure"],
+    "domain": ["network_vpn", "infrastructure"],
+    "tool_surface": ["network_device_cli"],
+    "risk_profile": { "primary": "irreversible_destructive", "secondary": ["production_infrastructure", "security_privacy"] },
+    "evidence_profile": ["rollback_proof", "command_output"],
+    "workflow_shape": ["human_decision_gate"],
+    "derived_archetype": "network_device_operation",
+    "group_requirement": "blocked_for_human_decision",
+    "routing_path": "blocked"
+  }
+}
+

@@ -1,0 +1,15 @@
+{
+  "prompt": "Use Cloudflare API to update records, but no authoritative zone or token scope is known.",
+  "expected": {
+    "activity_type": ["configure", "validate"],
+    "domain": ["dns_ssl_domain"],
+    "tool_surface": ["api_mcp", "cloud_provider"],
+    "risk_profile": { "primary": "production_infrastructure", "secondary": ["security_privacy"] },
+    "evidence_profile": ["command_output", "rollback_proof"],
+    "workflow_shape": ["human_decision_gate"],
+    "derived_archetype": "domain_dns_ssl_operation",
+    "group_requirement": "blocked_for_human_decision",
+    "routing_path": "blocked"
+  }
+}
+

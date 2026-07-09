@@ -1,0 +1,37 @@
+{
+  "report_version": "xray-xhttp-public-sanitation.2026-07-09.v1",
+  "status": "passed_with_allowlisted_source_patterns",
+  "blocking_hits": [],
+  "checks": {
+    "local_absolute_paths": "passed",
+    "cloud_storage_paths": "passed",
+    "npm_tokens": "passed",
+    "github_tokens": "passed",
+    "openai_or_google_api_keys": "passed",
+    "private_keys": "passed",
+    "token_query_strings": "passed",
+    "symlinks": "passed",
+    "workbench_or_pycache_dirs": "passed",
+    "archive_scan": "passed"
+  },
+  "allowlisted_hits": [
+    {
+      "pattern": "CLOUDFLARE_API_TOKEN",
+      "reason": "documented environment variable name and CLI default, not a token value"
+    },
+    {
+      "pattern": "vless://",
+      "reason": "source code template and redaction unit-test fixture; no real client link is stored in release examples"
+    }
+  ],
+  "excluded_material": [
+    "generated UUIDs",
+    "generated client JSON",
+    "client links",
+    "API token values",
+    "private keys",
+    "raw server logs",
+    "private workbench traces",
+    "local absolute path traces"
+  ]
+}

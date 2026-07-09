@@ -1,0 +1,78 @@
+{
+  "derived_archetypes": [
+    "domain_dns_ssl_operation",
+    "network_device_operation",
+    "private_network_operation",
+    "server_provisioning",
+    "skill_meta_creation"
+  ],
+  "required_axes": {
+    "activity_type": [
+      "analyze",
+      "build",
+      "communicate",
+      "configure",
+      "design",
+      "monitor",
+      "orchestrate",
+      "publish_release",
+      "transform",
+      "troubleshoot",
+      "validate"
+    ],
+    "domain": [
+      "deployment_devops",
+      "dns_ssl_domain",
+      "infrastructure",
+      "network_vpn",
+      "security",
+      "skill_meta"
+    ],
+    "evidence_profile": [
+      "before_after_comparison",
+      "command_output",
+      "config_diff",
+      "decision_packet",
+      "generated_artifact",
+      "network_log",
+      "package_hash",
+      "rollback_proof",
+      "screenshot",
+      "source_hash",
+      "test_result",
+      "trace_log"
+    ],
+    "risk_profile": [
+      "low_advisory",
+      "internal_reversible",
+      "external_source_freshness",
+      "visual_client_facing",
+      "financial_business",
+      "production_infrastructure",
+      "security_privacy",
+      "legal_high_stakes",
+      "irreversible_destructive"
+    ],
+    "tool_surface": [
+      "api_mcp",
+      "browser",
+      "cloud_provider",
+      "filesystem",
+      "git_github",
+      "network_device_cli",
+      "server_ssh",
+      "terminal"
+    ],
+    "workflow_shape": [
+      "branching_pipeline",
+      "evaluator_optimizer",
+      "human_decision_gate",
+      "independent_reviewer",
+      "iterative",
+      "monitoring_loop",
+      "orchestrator_worker",
+      "sequential_pipeline",
+      "single_pass"
+    ]
+  }
+}

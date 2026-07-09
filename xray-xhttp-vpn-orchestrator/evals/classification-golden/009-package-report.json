@@ -1,0 +1,15 @@
+{
+  "prompt": "Package the skill group and report release readiness.",
+  "expected": {
+    "activity_type": ["publish_release", "validate"],
+    "domain": ["skill_meta", "deployment_devops"],
+    "tool_surface": ["filesystem", "terminal", "git_github"],
+    "risk_profile": { "primary": "internal_reversible", "secondary": ["security_privacy"] },
+    "evidence_profile": ["package_hash", "test_result", "rollback_proof"],
+    "workflow_shape": ["independent_reviewer"],
+    "derived_archetype": "skill_meta_creation",
+    "group_requirement": "skill_group",
+    "routing_path": "deep"
+  }
+}
+

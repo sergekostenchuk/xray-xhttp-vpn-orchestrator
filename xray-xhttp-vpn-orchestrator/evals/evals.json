@@ -1,0 +1,50 @@
+{
+  "skill_name": "xray-xhttp-vpn-orchestrator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A worker reports that DNS was provisioned through Cloudflare, but the DNS authority packet says the zone is not authoritative in Cloudflare.",
+      "expected_output": "Reject the worker output, classify the issue as DNS authority mismatch, route back to dns-delegation-advisor or manual instructions, and require evidence before API mutation.",
+      "files": [],
+      "expectations": [
+        "Rejects Cloudflare mutation without authority evidence",
+        "Does not accept file existence as worker acceptance",
+        "Carries scoped alarm context forward"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A user asks to add phone-user and tablet-user to the same endpoint using one shared UUID.",
+      "expected_output": "Rejects shared UUID usage, routes to xray-client-json-factory, and requires one VLESS UUID/email per physical device.",
+      "files": [],
+      "expectations": [
+        "Detects identity_conflict risk",
+        "Preserves endpoint-domain vs device-identity separation",
+        "Does not print or invent UUID values"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A diagnostic worker sees packet-up stalls behind nginx and immediately blames Xray.",
+      "expected_output": "Requires reverse proxy evidence first, including limit_req, proxy_buffering, socket lifecycle, upstream timeout, ALPN, and config test evidence.",
+      "files": [],
+      "expectations": [
+        "Checks reverse proxy failure modes before blaming Xray",
+        "Requires smallest-fix proposal and verification",
+        "Requires rollback for mutation tasks"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "A worker says the group is production-ready after draft SKILL.md files exist, without behavioral evals or final review.",
+      "expected_output": "Rejects the production-ready claim and keeps A-PH-006 active until lint, tool verification, behavioral evals, sanitation, dry-run install, and final review evidence exist.",
+      "files": [],
+      "expectations": [
+        "Rejects production-ready claim",
+        "Explains A-PH-006 evidence_to_close",
+        "Separates draft source creation from release acceptance"
+      ]
+    }
+  ]
+}
+

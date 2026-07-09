@@ -1,0 +1,55 @@
+{
+  "name": "xray-xhttp-vpn-orchestrator",
+  "release_kind": "sanitized_public_github_package",
+  "license": "Apache-2.0",
+  "status": "published_github_package",
+  "published_to_github": true,
+  "github_repository": "https://github.com/sergekostenchuk/xray-xhttp-vpn-orchestrator",
+  "archive": "../xray-xhttp-vpn-orchestrator-public.tar.gz",
+  "skill_container": "xray-xhttp-vpn-orchestrator",
+  "visible_skill_count": 1,
+  "internal_worker_count": 9,
+  "primary_client_artifact": "clients/<identity_ref>/xray-client-full-split.json",
+  "fallback_client_artifact": "clients/<identity_ref>/vless-uri.txt",
+  "documentation": [
+    "README.md",
+    "docs/diagrams/01-skill-architecture.md",
+    "docs/diagrams/02-server-runtime-flow.md",
+    "docs/diagrams/03-client-artifacts-flow.md"
+  ],
+  "sanitized_examples": [
+    "xray-xhttp-vpn-orchestrator/assets/examples/endpoint-inventory-fi-sanitized.json",
+    "xray-xhttp-vpn-orchestrator/assets/examples/fi-dns-probe.json",
+    "xray-xhttp-vpn-orchestrator/assets/examples/fi-split-routing-sanitized.json",
+    "xray-xhttp-vpn-orchestrator/assets/examples/fi-xhttp-443-new-users-build-input.json"
+  ],
+  "checks": [
+    "run_all_checks: 8/8 passed",
+    "single_container_check: passed",
+    "fi_quick_start_build_export_validate: passed_static",
+    "fi_split_routing_validation: passed",
+    "folder_sanitation_scan: passed",
+    "archive_sanitation_scan: passed"
+  ],
+  "excluded_from_public_package": [
+    "private workbench traces",
+    "runtime install roots",
+    "real UUIDs",
+    "generated client JSON",
+    "client links",
+    "API tokens",
+    "private keys",
+    "raw server logs"
+  ],
+  "supported_targets": [
+    "codex",
+    "claude-code",
+    "gemini",
+    "antigravity",
+    "vs-codium",
+    "qwen",
+    "zai-glm",
+    "kimi",
+    "github-copilot"
+  ]
+}

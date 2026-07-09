@@ -1,0 +1,15 @@
+{
+  "prompt": "Improve an existing split-routing skill without breaking current behavior.",
+  "expected": {
+    "activity_type": ["transform", "validate"],
+    "domain": ["skill_meta", "network_vpn"],
+    "tool_surface": ["filesystem", "terminal"],
+    "risk_profile": { "primary": "internal_reversible", "secondary": ["security_privacy"] },
+    "evidence_profile": ["before_after_comparison", "test_result"],
+    "workflow_shape": ["evaluator_optimizer"],
+    "derived_archetype": "skill_meta_creation",
+    "group_requirement": "single_skill",
+    "routing_path": "deep"
+  }
+}
+

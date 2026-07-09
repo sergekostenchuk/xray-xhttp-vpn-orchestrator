@@ -1,0 +1,15 @@
+{
+  "prompt": "Explain the difference between endpoint FQDN and per-device identity.",
+  "expected": {
+    "activity_type": ["communicate"],
+    "domain": ["network_vpn"],
+    "tool_surface": ["filesystem"],
+    "risk_profile": { "primary": "low_advisory", "secondary": [] },
+    "evidence_profile": ["decision_packet"],
+    "workflow_shape": ["single_pass"],
+    "derived_archetype": "custom_tuple",
+    "group_requirement": "single_skill",
+    "routing_path": "fast"
+  }
+}
+

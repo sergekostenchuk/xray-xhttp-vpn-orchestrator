@@ -1,0 +1,45 @@
+{
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-xhttp-fi"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "domain": [
+          "domain:.ru",
+          "domain:.su",
+          "domain:.xn--p1ai",
+          "domain:ya.ru",
+          "domain:yandex.ru"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "ip": [
+          "geoip:private",
+          "geoip:ru"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "outboundTag": "proxy-xhttp-fi",
+        "type": "field"
+      }
+    ]
+  }
+}
+

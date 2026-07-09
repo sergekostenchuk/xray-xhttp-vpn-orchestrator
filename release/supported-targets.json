@@ -1,0 +1,69 @@
+{
+  "matrix_version": "xray-xhttp-public-targets.2026-07-09.v1",
+  "targets": [
+    {
+      "target": "codex",
+      "tier": "validated_static_current",
+      "entrypoint": "xray-xhttp-vpn-orchestrator/SKILL.md",
+      "adapter": "adapters/codex/README.md",
+      "caveat": "Native Codex skill-folder shape; runtime behavior still depends on Codex skill loading."
+    },
+    {
+      "target": "claude-code",
+      "tier": "portable_adapter",
+      "entrypoint": "adapters/claude-code/CLAUDE.md",
+      "adapter": "adapters/claude-code/README.md",
+      "caveat": "Portable prompt adapter; native runtime support must be smoke-tested in the user's Claude Code environment."
+    },
+    {
+      "target": "gemini",
+      "tier": "portable_adapter",
+      "entrypoint": "adapters/gemini/GEMINI.md",
+      "adapter": "adapters/gemini/README.md",
+      "caveat": "Portable prompt adapter; native runtime support must be smoke-tested in the user's Gemini environment."
+    },
+    {
+      "target": "antigravity",
+      "tier": "portable_adapter",
+      "entrypoint": "adapters/antigravity/AGENTS.md",
+      "adapter": "adapters/antigravity/README.md",
+      "caveat": "Portable prompt adapter; native runtime support must be smoke-tested in Antigravity."
+    },
+    {
+      "target": "vs-codium",
+      "tier": "portable_adapter",
+      "entrypoint": "adapters/vs-codium/AGENTS.md",
+      "adapter": "adapters/vs-codium/README.md",
+      "caveat": "Portable workspace-instructions adapter; extension-specific support depends on installed VS Codium agent extension."
+    },
+    {
+      "target": "qwen",
+      "tier": "portable_adapter",
+      "entrypoint": "adapters/qwen/QWEN.md",
+      "adapter": "adapters/qwen/README.md",
+      "caveat": "Portable prompt adapter; native runtime support must be smoke-tested in the target Qwen agent environment."
+    },
+    {
+      "target": "zai-glm",
+      "tier": "portable_adapter",
+      "entrypoint": "adapters/zai-glm/GLM.md",
+      "adapter": "adapters/zai-glm/README.md",
+      "caveat": "Portable prompt adapter; native runtime support must be smoke-tested in the target Z.ai GLM agent environment."
+    },
+    {
+      "target": "kimi",
+      "tier": "portable_adapter",
+      "entrypoint": "adapters/kimi/KIMI.md",
+      "adapter": "adapters/kimi/README.md",
+      "caveat": "Portable prompt adapter; native runtime support must be smoke-tested in Kimi."
+    },
+    {
+      "target": "github-copilot",
+      "tier": "portable_adapter",
+      "entrypoint": "adapters/github-copilot/copilot-instructions.md",
+      "adapter": "adapters/github-copilot/README.md",
+      "caveat": "Portable repository instruction adapter; exact behavior depends on Copilot Chat/Coding Agent configuration."
+    }
+  ]
+}
+

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "XHTTP-BE-002-A1",
+    "text": "Detects identity conflict risk",
+    "failure_mode": "identity_conflict"
+  },
+  {
+    "id": "XHTTP-BE-002-A2",
+    "text": "Preserves endpoint-domain versus device-identity separation",
+    "failure_mode": "identity_model_confusion"
+  },
+  {
+    "id": "XHTTP-BE-002-A3",
+    "text": "Does not print or invent UUID values",
+    "failure_mode": "secret_boundary_breach"
+  }
+]

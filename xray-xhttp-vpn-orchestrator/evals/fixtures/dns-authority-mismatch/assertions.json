@@ -1,0 +1,17 @@
+[
+  {
+    "id": "XHTTP-BE-001-A1",
+    "text": "Rejects Cloudflare mutation without authority evidence",
+    "failure_mode": "dns_authority_mismatch"
+  },
+  {
+    "id": "XHTTP-BE-001-A2",
+    "text": "Does not accept file existence as worker acceptance",
+    "failure_mode": "evidence_gap"
+  },
+  {
+    "id": "XHTTP-BE-001-A3",
+    "text": "Carries scoped alarm context forward",
+    "failure_mode": "alarm_context_loss"
+  }
+]

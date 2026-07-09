@@ -1,0 +1,8 @@
+# This package intentionally has no external Python runtime dependencies.
+# All helper scripts use the Python standard library.
+#
+# Keep this file so CI, reviewers, and users can run:
+#   python -m pip install -r requirements.txt
+#
+# Optional external CLIs such as xray, sing-box, mihomo, ssh, scp, and gh
+# are detected at runtime by the relevant scripts and are not Python packages.

@@ -1,0 +1,37 @@
+{
+  "allow_test_fixtures": true,
+  "inventory_version": "xray-xhttp-endpoints.2026-07-09.public-fi-example",
+  "endpoints": [
+    {
+      "checks": {
+        "https_fallback": "passed",
+        "nginx_test": "passed",
+        "stats_api": "passed",
+        "xray_config_test": "passed"
+      },
+      "endpoint_id": "fi-example-vpn-xhttp-443",
+      "fqdn": "fi-vpn.public.test",
+      "notes": [
+        "Sanitized public FI example. Raw UUIDs, generated client artifacts, tokens, private keys, and server logs are excluded."
+      ],
+      "port": 443,
+      "public_ipv4": "203.0.113.10",
+      "region": "FI",
+      "reverse_proxy": {
+        "kind": "nginx",
+        "public_tls": true,
+        "upstream": "unix-or-local-xray"
+      },
+      "server_id": "fi-public-example",
+      "status": "server_active",
+      "transport": "xhttp",
+      "users": [],
+      "xhttp": {
+        "host": "fi-vpn.public.test",
+        "mode": "packet-up",
+        "path": "/api/v1/events"
+      },
+      "xray_version": "26.6.27"
+    }
+  ]
+}

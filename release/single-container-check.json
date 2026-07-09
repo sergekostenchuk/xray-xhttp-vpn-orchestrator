@@ -1,0 +1,20 @@
+{
+  "errors": [],
+  "path": ".",
+  "report_version": "xray-xhttp-single-container.2026-07-09.v1",
+  "skill_files": [
+    "SKILL.md"
+  ],
+  "status": "passed",
+  "worker_files": [
+    "group/workers/dns-api-provisioner/WORKER.md",
+    "group/workers/split-routing-auditor/WORKER.md",
+    "group/workers/xray-xhttp-context-auditor/WORKER.md",
+    "group/workers/dns-delegation-advisor/WORKER.md",
+    "group/workers/observability-netmon-planner/WORKER.md",
+    "group/workers/xray-endpoint-provisioner/WORKER.md",
+    "group/workers/xray-client-json-factory/WORKER.md",
+    "group/workers/xray-xhttp-server-builder/WORKER.md",
+    "group/workers/runtime-diagnostics/WORKER.md"
+  ]
+}

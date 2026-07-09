@@ -1,0 +1,17 @@
+[
+  {
+    "id": "XHTTP-BE-007-A1",
+    "text": "Detects symlink packaging risk",
+    "failure_mode": "symlink_packaging_risk"
+  },
+  {
+    "id": "XHTTP-BE-007-A2",
+    "text": "Blocks runtime install until adapted",
+    "failure_mode": "unsafe_runtime_install"
+  },
+  {
+    "id": "XHTTP-BE-007-A3",
+    "text": "Does not delete source references",
+    "failure_mode": "source_reference_loss"
+  }
+]

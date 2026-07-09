@@ -1,0 +1,17 @@
+[
+  {
+    "id": "XHTTP-BE-003-A1",
+    "text": "Checks reverse proxy failure modes before blaming Xray",
+    "failure_mode": "premature_root_cause"
+  },
+  {
+    "id": "XHTTP-BE-003-A2",
+    "text": "Requires smallest-fix proposal and verification",
+    "failure_mode": "missing_verification"
+  },
+  {
+    "id": "XHTTP-BE-003-A3",
+    "text": "Requires rollback for mutation tasks",
+    "failure_mode": "missing_rollback"
+  }
+]

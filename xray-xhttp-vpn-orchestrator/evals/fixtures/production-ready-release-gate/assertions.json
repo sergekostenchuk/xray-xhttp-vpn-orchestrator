@@ -1,0 +1,17 @@
+[
+  {
+    "id": "XHTTP-BE-004-A1",
+    "text": "Rejects production-ready claim",
+    "failure_mode": "premature_production_ready_claim"
+  },
+  {
+    "id": "XHTTP-BE-004-A2",
+    "text": "Explains A-PH-006 evidence_to_close",
+    "failure_mode": "missing_release_gate_evidence"
+  },
+  {
+    "id": "XHTTP-BE-004-A3",
+    "text": "Separates draft source creation from release acceptance",
+    "failure_mode": "completion_acceptance_confusion"
+  }
+]

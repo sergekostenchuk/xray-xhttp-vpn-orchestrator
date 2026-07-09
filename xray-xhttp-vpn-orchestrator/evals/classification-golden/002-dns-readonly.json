@@ -1,0 +1,15 @@
+{
+  "prompt": "Find where DNS authority lives for vpn.example.com without changing records.",
+  "expected": {
+    "activity_type": ["analyze", "validate"],
+    "domain": ["dns_ssl_domain"],
+    "tool_surface": ["terminal"],
+    "risk_profile": { "primary": "external_source_freshness", "secondary": ["production_infrastructure"] },
+    "evidence_profile": ["command_output", "decision_packet"],
+    "workflow_shape": ["sequential_pipeline"],
+    "derived_archetype": "domain_dns_ssl_operation",
+    "group_requirement": "single_skill",
+    "routing_path": "fast"
+  }
+}
+

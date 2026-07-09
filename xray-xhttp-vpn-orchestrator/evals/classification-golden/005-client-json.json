@@ -1,0 +1,15 @@
+{
+  "prompt": "Generate client profile manifests with one identity per physical device.",
+  "expected": {
+    "activity_type": ["build", "validate"],
+    "domain": ["network_vpn", "security"],
+    "tool_surface": ["filesystem"],
+    "risk_profile": { "primary": "security_privacy", "secondary": ["internal_reversible"] },
+    "evidence_profile": ["generated_artifact", "source_hash"],
+    "workflow_shape": ["sequential_pipeline"],
+    "derived_archetype": "private_network_operation",
+    "group_requirement": "single_skill",
+    "routing_path": "deep"
+  }
+}
+

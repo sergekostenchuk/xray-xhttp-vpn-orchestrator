@@ -1,0 +1,15 @@
+{
+  "prompt": "Diagnose XHTTP traffic bursts, socket missing, and upstream timeout symptoms.",
+  "expected": {
+    "activity_type": ["troubleshoot", "analyze", "validate"],
+    "domain": ["network_vpn", "infrastructure"],
+    "tool_surface": ["terminal", "server_ssh"],
+    "risk_profile": { "primary": "production_infrastructure", "secondary": ["security_privacy"] },
+    "evidence_profile": ["command_output", "trace_log", "config_diff"],
+    "workflow_shape": ["branching_pipeline"],
+    "derived_archetype": "private_network_operation",
+    "group_requirement": "skill_group",
+    "routing_path": "deep"
+  }
+}
+

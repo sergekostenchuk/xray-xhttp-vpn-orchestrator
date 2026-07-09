@@ -1,0 +1,15 @@
+{
+  "prompt": "Create and coordinate the Xray/VLESS/XHTTP VPN skill group.",
+  "expected": {
+    "activity_type": ["design", "orchestrate", "validate"],
+    "domain": ["skill_meta", "network_vpn", "security"],
+    "tool_surface": ["filesystem", "terminal"],
+    "risk_profile": { "primary": "security_privacy", "secondary": ["production_infrastructure"] },
+    "evidence_profile": ["generated_artifact", "decision_packet", "test_result"],
+    "workflow_shape": ["orchestrator_worker", "independent_reviewer"],
+    "derived_archetype": "private_network_operation",
+    "group_requirement": "orchestrator_worker",
+    "routing_path": "deep"
+  }
+}
+
