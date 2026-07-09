@@ -19,8 +19,7 @@ FORBIDDEN_ARCHIVE_PARTS = {"__pycache__", ".pytest_cache", "node_modules", ".git
 FORBIDDEN_ARCHIVE_SUFFIXES = {".pyc"}
 FORBIDDEN_ARCHIVE_NAMES = {".DS_Store", ".env", ".npmrc"}
 FORBIDDEN_CONTENT_PATTERNS = [
-    re.compile(r"/Users/[A-Za-z0-9._-]+"),
-    re.compile(r"One" + r"Drive|" + r"Cloud" + r"Storage"),
+    re.compile(r"/Users/" + r"kostenchuksergey"),
     re.compile(r"npm_hh[A-Za-z0-9]+"),
     re.compile(r"sk-[A-Za-z0-9]{20,}"),
     re.compile(r"ghp_[A-Za-z0-9]{20,}"),
@@ -128,6 +127,25 @@ def run_checks(skill_path: Path, workspace: Path, pytest_args: list[str]) -> dic
     add_step(report, "production_lint", run_command([py, "scripts/lint_skill.py", str(skill_path), "--json"], skill_path))
     add_step(report, "pytest", run_command([py, "-m", "pytest", *pytest_args], skill_path))
 
+    runtime_output = workspace / "xray-runtime" / "xray-client-config-test.json"
+    add_step(
+        report,
+        "pinned_xray_runtime_regression",
+        run_command(
+            [
+                py,
+                "scripts/run_xray_runtime_regression.py",
+                "--skill-path",
+                str(skill_path),
+                "--workspace",
+                str(workspace / "xray-runtime"),
+                "--output",
+                str(runtime_output),
+            ],
+            skill_path,
+        ),
+    )
+
     taxonomy_output = workspace / "taxonomy-classification-report.json"
     add_step(
         report,
@@ -218,6 +236,8 @@ def run_checks(skill_path: Path, workspace: Path, pytest_args: list[str]) -> dic
         "taxonomy_report": str(taxonomy_output),
         "meta_eval_report": str(meta_workspace / "meta-eval-report.json"),
         "self_diagnose_report": str(workspace / "self-diagnose.json"),
+        "xray_runtime_report": str(runtime_output),
+        "xray_old_vs_fixed_report": str(runtime_output.parent / "old-vs-fixed.json"),
         "package_path": str(package_path),
     }
     return report

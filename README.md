@@ -57,10 +57,11 @@ The current package can:
 - generate fallback import links: `clients/<device>/vless-uri.txt`;
 - generate reusable `xray-outbound.json`, `sing-box-outbound.json`, and `clash-mihomo.yaml`;
 - validate client artifact manifests and static split-routing shape;
+- fail closed in release checks unless a checksum-verified, pinned official Xray parser accepts the generated server config and every primary full-client JSON;
 - perform dry-run or gated live SSH deployment to an authorized VPS;
 - redact generated artifacts before anything is copied into public docs or a wiki.
 
-Real device import/connect proof still requires device-side smoke tests in the target client apps.
+Real device import/connect proof still requires device-side smoke tests in the target client apps. The pinned parser gate proves configuration acceptance only; it does not claim that a live VPN connection succeeds or that traffic selects the intended route.
 
 ## Endpoint Domain Choice
 
@@ -92,7 +93,7 @@ It contains:
 - TLS/SNI/fingerprint/path/mode settings;
 - DNS policy;
 - RU/private direct routing rules;
-- proxy catch-all routing rule;
+- proxy as the first/default outbound for unmatched traffic; empty matcherless catch-all rules are rejected by Xray and by the bundled validators;
 - local SOCKS/HTTP inbounds for Xray-family clients.
 
 The fallback import artifact is:
@@ -327,7 +328,7 @@ clients/<identity_ref>/xray-client-full-split.json
 - TLS/SNI/fingerprint/path/mode;
 - DNS policy;
 - RU/private direct rules;
-- proxy catch-all rule;
+- proxy как первый/default outbound для unmatched traffic; пустое catch-all правило без matcher запрещено;
 - локальные SOCKS/HTTP inbounds для Xray-family клиентов.
 
 Fallback-файл:
@@ -337,6 +338,8 @@ clients/<identity_ref>/vless-uri.txt
 ```
 
 Он нужен для клиентов, которым проще импортировать VLESS-ссылку, чем полный JSON.
+
+Release-check использует официальный Xray с точной версией и SHA-256 из `references/xray-compatibility-matrix.json`. Это подтверждает parser validity, но не live-connect, фактический выбор маршрута или импорт в физическом клиенте.
 
 ## Как Пользоваться
 

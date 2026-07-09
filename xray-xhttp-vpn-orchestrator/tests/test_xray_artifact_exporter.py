@@ -19,20 +19,20 @@ from validate_split_routing import validate as validate_split_routing
 def fixture() -> dict:
     generated_uuid = str(uuid.uuid4())
     return {
-        "recipe_id": "fi-example-vpn-xhttp-443-test",
+        "recipe_id": "fi-autoiflow-xhttp-443-test",
         "server_facts": {
             "profile_name": "FI XHTTP 443 Test",
-            "address": "fi-vpn.public.test",
+            "address": "autoiflow.com",
             "port": 443,
             "uuid": generated_uuid,
             "transport": "xhttp",
             "security": "tls",
-            "sni": "fi-vpn.public.test",
+            "sni": "autoiflow.com",
             "fingerprint": "chrome",
             "alpn": ["http/1.1"],
             "xhttp": {
                 "path": "/api/v1/events",
-                "host": "fi-vpn.public.test",
+                "host": "autoiflow.com",
                 "mode": "packet-up"
             },
             "country_code": "FI"
@@ -109,11 +109,11 @@ def test_country_flag_infers_from_profile_and_email() -> None:
     packet["server_facts"].pop("uuid")
     packet["server_facts"].pop("country_code", None)
     packet["server_facts"]["profile_name"] = "NL XHTTP 443"
-    packet["server_facts"]["users"] = [{"id": str(uuid.uuid4()), "email": "phone-user@nl"}]
+    packet["server_facts"]["users"] = [{"id": str(uuid.uuid4()), "email": "iphone-sergey@nl"}]
     facts = normalize_facts(packet)
     assert facts["country_code"] == "NL"
     assert facts["country_flag"] == "🇳🇱"
-    assert facts["profile_name"] == "🇳🇱 phone-user@nl"
+    assert facts["profile_name"] == "🇳🇱 iphone-sergey@nl"
 
 
 def test_country_flag_is_not_duplicated() -> None:
@@ -135,15 +135,15 @@ def test_server_side_config_export_requires_public_facts() -> None:
                 "streamSettings": {
                     "network": "xhttp",
                     "security": "none",
-                    "xhttpSettings": {"path": "/api/v1/events", "host": "fi-vpn.public.test", "mode": "packet-up"},
+                    "xhttpSettings": {"path": "/api/v1/events", "host": "autoiflow.com", "mode": "packet-up"},
                 },
             }
         ],
-        "public_facts": {"address": "fi-vpn.public.test", "port": 443, "sni": "fi-vpn.public.test", "security": "tls"},
+        "public_facts": {"address": "autoiflow.com", "port": 443, "sni": "autoiflow.com", "security": "tls"},
     }
     facts = normalize_facts(packet)
     assert facts["uuid"] == device_uuid
-    assert facts["address"] == "fi-vpn.public.test"
+    assert facts["address"] == "autoiflow.com"
     assert facts["port"] == 443
 
 

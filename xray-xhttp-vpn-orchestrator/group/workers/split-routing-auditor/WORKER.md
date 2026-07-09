@@ -1,6 +1,6 @@
 ---
 name: split-routing-auditor
-description: Audit Xray client split-routing and DNS behavior for RU/local/direct rules, Yandex sanity checks, proxy catch-all, and DNS leak evidence.
+description: Audit Xray client split-routing and DNS behavior for RU/local/direct rules, Yandex sanity checks, default-proxy outbound order, and DNS leak evidence.
 ---
 
 # Split Routing Auditor
@@ -28,7 +28,7 @@ Use this skill to verify that client profiles route direct and proxied traffic a
 ## Workflow
 
 1. Read `references/production-skill-architecture.md`, `references/failure-modes.md`, `references/group-contract.md`, and `references/split-routing.md`.
-2. Check direct rules before catch-all proxy.
+2. Check direct rules and reject matcherless field rules; require the first outbound to be proxy so unmatched traffic has a valid default without an empty catch-all rule.
 3. Treat import success and DNS leak status as separate claims.
 4. Run `scripts/validate_split_routing.py --input <client-config.json> --output <report.json>` for Xray JSON route checks.
 5. Flag full-tunnel/default route takeover.

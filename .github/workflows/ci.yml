@@ -28,7 +28,7 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
-      - name: Release checks
+      - name: Release checks (includes pinned Xray parser gate)
         run: npm run test:release
 
       - name: FI quick-start smoke
