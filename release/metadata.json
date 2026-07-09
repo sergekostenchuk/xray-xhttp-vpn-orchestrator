@@ -1,9 +1,13 @@
 {
   "name": "xray-xhttp-vpn-orchestrator",
+  "candidate_version": "0.1.2",
   "release_kind": "sanitized_public_github_package",
   "license": "Apache-2.0",
-  "status": "published_github_package",
-  "published_to_github": true,
+  "status": "corrective_draft_pr_open",
+  "published_to_github": false,
+  "candidate_branch_pushed": true,
+  "merged_to_default_branch": false,
+  "baseline_repository_already_public": true,
   "github_repository": "https://github.com/sergekostenchuk/xray-xhttp-vpn-orchestrator",
   "archive": "../xray-xhttp-vpn-orchestrator-public.tar.gz",
   "skill_container": "xray-xhttp-vpn-orchestrator",
@@ -24,13 +28,28 @@
     "xray-xhttp-vpn-orchestrator/assets/examples/fi-xhttp-443-new-users-build-input.json"
   ],
   "checks": [
-    "run_all_checks: 8/8 passed",
+    "unit_tests: 20/20 passed",
+    "run_all_checks: 9/9 passed",
+    "pinned_xray_runtime_regression: passed",
+    "old_matcherless_fixture: rejected_as_expected",
+    "generated_server_and_three_primary_clients: parser_passed",
     "single_container_check: passed",
     "fi_quick_start_build_export_validate: passed_static",
     "fi_split_routing_validation: passed",
     "folder_sanitation_scan: passed",
     "archive_sanitation_scan: passed"
   ],
+  "runtime_parser_scope": "Pinned official Xray parser acceptance only; no live-connect, route-selection, DNS-leak, or physical-client import claim.",
+  "publication": {
+    "candidate_branch": "codex/fix-xray-client-runtime-gate",
+    "candidate_commit": "1974df2bfa37a11bc9cef6d0c34501ecbc254197",
+    "candidate_push": "performed",
+    "draft_pull_request": "https://github.com/sergekostenchuk/xray-xhttp-vpn-orchestrator/pull/1",
+    "merge": "not_run",
+    "tag": "not_run",
+    "github_release": "not_run",
+    "npm_publish": "not_run"
+  },
   "excluded_from_public_package": [
     "private workbench traces",
     "runtime install roots",

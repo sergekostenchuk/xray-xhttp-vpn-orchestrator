@@ -1,6 +1,6 @@
 {
-  "report_version": "xray-xhttp-public-sanitation.2026-07-09.v1",
-  "status": "passed_with_allowlisted_source_patterns",
+  "report_version": "xray-xhttp-public-sanitation.2026-07-09.v2",
+  "status": "passed_candidate_archives",
   "blocking_hits": [],
   "checks": {
     "local_absolute_paths": "passed",
@@ -12,7 +12,11 @@
     "token_query_strings": "passed",
     "symlinks": "passed",
     "workbench_or_pycache_dirs": "passed",
-    "archive_scan": "passed"
+    "archive_scan": "passed",
+    "sanitized_folder_scan": "passed",
+    "npm_tgz_scan": "passed",
+    "skill_archive_scan": "passed",
+    "repository_metadata_scan": "excluded_from_package_acceptance; .git and .github are repository-only"
   },
   "allowlisted_hits": [
     {
